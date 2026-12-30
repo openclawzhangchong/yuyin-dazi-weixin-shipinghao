@@ -105,7 +105,8 @@ def evaluate(cdp, expression):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--html", required=True)
-    ap.add_argument("--audio", required=True)
+    ap.add_argument("--audio", default=None, help="Narration MP3; omit together with --no-audio")
+    ap.add_argument("--no-audio", action="store_true", help="Render a silent video with no audio track")
     ap.add_argument("--duration", type=float, required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--fps", type=int, default=12)
@@ -115,7 +116,12 @@ def main():
     args = ap.parse_args()
 
     html = pathlib.Path(args.html).resolve()
-    audio = pathlib.Path(args.audio).resolve()
+    if args.no_audio:
+        audio = None
+    elif args.audio:
+        audio = pathlib.Path(args.audio).resolve()
+    else:
+        raise ValueError("Pass --audio or --no-audio")
     out = pathlib.Path(args.out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg = find_ffmpeg()
@@ -151,11 +157,18 @@ def main():
         cmd = [
             ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
             "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(args.fps), "-i", "-",
-            "-i", str(audio),
-            "-map", "0:v:0", "-map", "1:a:0",
+        ]
+        if audio is not None:
+            cmd += [
+                "-i", str(audio),
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-filter:a", "apad,atrim=duration=%.3f" % args.duration,
+                "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+            ]
+        else:
+            cmd += ["-map", "0:v:0", "-an"]
+        cmd += [
             "-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-pix_fmt", "yuv420p",
-            "-filter:a", "apad,atrim=duration=%.3f" % args.duration,
-            "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
             "-movflags", "+faststart", "-shortest", str(out),
         ]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)

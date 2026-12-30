@@ -109,6 +109,10 @@ def main():
                 it["kind"] = "cover"
                 cover_end = max(cover_end, min(2.4, it["t"] + it["dur"]))
                 break
+    # Any subtitle entirely inside the cover hold is carried by the cover itself
+    for it in items:
+        if it["kind"] == "sub" and it["t"] + it["dur"] <= cover_end + 0.05:
+            it["kind"] = "cover"
     cfg["coverEnd"] = round(cover_end, 3)
 
     page_title = args.title or (cfg["coverLine1"] + cfg["coverLine2"]) or "大字字幕视频"

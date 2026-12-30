@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>录屏转大字字幕竖屏视频 · WorkBuddy 技能</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:#1a0909;color:#f6ede0;line-height:1.7}
+  .wrap{max-width:1000px;margin:0 auto;padding:48px 24px 80px}
+  header{text-align:center;padding:48px 24px 40px;background:linear-gradient(180deg,#5c0a0a,#2a0505);border-bottom:3px solid #d9a441}
+  header .tag{display:inline-block;font-size:13px;letter-spacing:4px;color:#ffd166;border:1px solid #d9a441;padding:6px 18px;margin-bottom:22px}
+  header h1{font-size:38px;font-weight:900;color:#fff;letter-spacing:2px}
+  header .accent{color:#ffd166}
+  header p{margin-top:16px;color:#f0d8b8;font-size:16px;max-width:680px;margin-left:auto;margin-right:auto}
+  .btn{display:inline-block;margin-top:26px;padding:12px 28px;background:#ffd166;color:#2a0505;font-weight:800;text-decoration:none;border-radius:4px}
+  .btn.ghost{background:transparent;color:#ffd166;border:1px solid #d9a441;margin-left:10px}
+  h2{font-size:22px;color:#ffd166;margin:48px 0 20px;padding-left:14px;border-left:4px solid #d9a441}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#2a0d0d;border:1px solid #5c2222;border-radius:8px;padding:20px}
+  .card h3{font-size:17px;color:#fff;margin-bottom:8px}
+  .card p{font-size:14px;color:#d9c3a8}
+  pre{background:#120606;border:1px solid #5c2222;border-radius:8px;padding:20px;overflow-x:auto;font-size:13px;color:#f3dfc0}
+  code{font-family:Consolas,"Courier New",monospace}
+  .bgs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .bgs img{width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #6b2a2a;border-radius:4px}
+  .note{background:#2a0d0d;border-left:4px solid #d9a441;padding:16px 20px;font-size:14px;color:#e6cfb0;margin-top:24px}
+  footer{text-align:center;margin-top:56px;color:#a88970;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">WORKBUDDY SKILL · OPEN SOURCE</div>
+  <h1>录屏转<span class="accent">大字字幕</span>竖屏视频</h1>
+  <p>裁净首尾废话导出完整 MP3，按 40–60 岁男性体制内受众优化，自动生成 1080×1920 红色政务警示风大字幕 MP4、封面 PNG 与发布文案。</p>
+  <a class="btn" href="https://github.com/openclawzhangchong/yuyin-dazi-weixin-shipinghao">查看仓库</a>
+  <a class="btn ghost" href="https://github.com/openclawzhangchong/yuyin-dazi-weixin-shipinghao#readme">使用文档</a>
+</header>
+<div class="wrap">
+  <h2>能做什么</h2>
+  <div class="grid">
+    <div class="card"><h3>原声裁净</h3><p>探测首尾静音并结合转写比对原文，精确去掉试音、杂音与静音，导出 192kbps 完整 MP3。</p></div>
+    <div class="card"><h3>逐句精准对齐</h3><p>字符级锚点对齐修正文案与带时间戳转写，容忍同音错字，按标点切为 7–16 字短句。</p></div>
+    <div class="card"><h3>大字幕 + 六种特效</h3><p>60–98px 粗体纯白深描边、词边界智能断行；飞入、打字机、擦除、弹入、中间展开、反向飞入均匀轮换。</p></div>
+    <div class="card"><h3>40 张红色背景</h3><p>内置 40 张无文字无徽章素材，31–40 为「庄重深红」中年男性向专属系列，默认启用。</p></div>
+    <div class="card"><h3>账号规范开关</h3><p>可选品牌字仅封面、片尾「AI监督系列 第 N 期」角标、模拟演示水印。</p></div>
+    <div class="card"><h3>快速渲染</h3><p>CDP JPEG 管道直推 ffmpeg，约 0.16 秒/帧，3 分钟视频约 6 分钟出片。</p></div>
+  </div>
+
+  <h2>庄重深红背景预览（31–40）</h2>
+  <div class="bgs">
+    <img src="assets/backgrounds/bg_31.jpg" alt="bg_31">
+    <img src="assets/backgrounds/bg_32.jpg" alt="bg_32">
+    <img src="assets/backgrounds/bg_33.jpg" alt="bg_33">
+    <img src="assets/backgrounds/bg_34.jpg" alt="bg_34">
+    <img src="assets/backgrounds/bg_35.jpg" alt="bg_35">
+    <img src="assets/backgrounds/bg_36.jpg" alt="bg_36">
+    <img src="assets/backgrounds/bg_37.jpg" alt="bg_37">
+    <img src="assets/backgrounds/bg_38.jpg" alt="bg_38">
+    <img src="assets/backgrounds/bg_39.jpg" alt="bg_39">
+    <img src="assets/backgrounds/bg_40.jpg" alt="bg_40">
+  </div>
+
+  <h2>克隆即用</h2>
+  <pre><code>git clone https://github.com/openclawzhangchong/yuyin-dazi-weixin-shipinghao.git
+cp -r yuyin-dazi-weixin-shipinghao ~/.workbuddy/skills/screenrecord-big-subtitle-video
+pip install -r requirements.txt   # websocket-client；另需 ffmpeg 与 Edge/Chrome/Chromium</code></pre>
+  <div class="note"><strong>合规提醒：</strong>禁止在背景或封面加入国徽、党徽、国旗、印章及官方标志；封面文案不使用诱导转发话术。全部背景为 AI 生成的纯装饰纹样。</div>
+  <footer>MIT License · openclawzhangchong · 2026</footer>
+</div>
+</body>
+</html>

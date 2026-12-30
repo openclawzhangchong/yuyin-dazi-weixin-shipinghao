@@ -35,9 +35,10 @@ async def synth_all(lines, voice, rate, pitch, out_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--lines", required=True, help="UTF-8 text file, one sentence per line")
-    ap.add_argument("--voice", default="zh-CN-YunyangNeural",
-                    help="zh-CN-YunyangNeural(沉稳男声/新闻), zh-CN-YunjianNeural(激昂男声), "
-                         "zh-CN-YunxiNeural(阳光男声), zh-CN-XiaoxiaoNeural(温暖女声)")
+    ap.add_argument("--voice", default="zh-CN-YunjianNeural",
+                    help="Default zh-CN-YunjianNeural(激昂男声，账号选定); "
+                         "zh-CN-YunyangNeural(沉稳男声/新闻), zh-CN-YunxiNeural(阳光男声), "
+                         "zh-CN-XiaoxiaoNeural(温暖女声)")
     ap.add_argument("--rate", default="+8%")
     ap.add_argument("--pitch", default="+0Hz")
     ap.add_argument("--gap", type=float, default=0.15, help="Pause between sentences")

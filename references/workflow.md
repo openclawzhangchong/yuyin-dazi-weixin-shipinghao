@@ -14,11 +14,11 @@
 ## 无原声时的 TTS 配音分支
 用户只给文字、要求配音时，跳过第 1–2 步，用 `scripts/tts_build.py`（Edge-TTS 免费神经语音，不耗积分）：
 ```bash
-python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunyangNeural \
-  --rate +5% --gap 0.22 --cover-lead 0.45 \
+python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunjianNeural \
+  --rate +20% --gap 0.15 --cover-lead 0.35 \
   --out narration.mp3 --timeline-out timeline.json
 ```
-推荐音色：`zh-CN-YunyangNeural`（沉稳男声·新闻，默认，最贴合 40–60 岁男性体制内）、`zh-CN-YunjianNeural`（激昂男声）、`zh-CN-YunxiNeural`（阳光男声）、`zh-CN-XiaoxiaoNeural`（温暖女声）。脚本输出与每句真实时长对齐的 timeline，直接进第 6 步；若要求纯静音，渲染时用 `fast_render.py --no-audio`。
+**账号已选定默认音色 `zh-CN-YunjianNeural`（云健·激昂男声）**，警示震慑感最强、更贴合 40–60 岁男性体制内受众；备选 `zh-CN-YunyangNeural`（沉稳男声·新闻）、`zh-CN-YunxiNeural`（阳光男声）、`zh-CN-XiaoxiaoNeural`（温暖女声）。短句可先用 `+20%` 语速卡 10 秒，长文案可降回 `+5%`~`+8%`。脚本输出与每句真实时长对齐的 timeline，直接进第 6 步；若要求纯静音，渲染时用 `fast_render.py --no-audio`。
 
 ## 分步执行
 

@@ -11,6 +11,15 @@
 - Edge 或 Chrome（无头截图用，默认 `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`）
 - 音频转写：调用延迟工具 `AudioTranscribe`（传入本地音频路径，返回 `[0:0.000,0:3.550,0] 文本` 格式的带时间戳转写）
 
+## 无原声时的 TTS 配音分支
+用户只给文字、要求配音时，跳过第 1–2 步，用 `scripts/tts_build.py`（Edge-TTS 免费神经语音，不耗积分）：
+```bash
+python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunyangNeural \
+  --rate +5% --gap 0.22 --cover-lead 0.45 \
+  --out narration.mp3 --timeline-out timeline.json
+```
+推荐音色：`zh-CN-YunyangNeural`（沉稳男声·新闻，默认，最贴合 40–60 岁男性体制内）、`zh-CN-YunjianNeural`（激昂男声）、`zh-CN-YunxiNeural`（阳光男声）、`zh-CN-XiaoxiaoNeural`（温暖女声）。脚本输出与每句真实时长对齐的 timeline，直接进第 6 步；若要求纯静音，渲染时用 `fast_render.py --no-audio`。
+
 ## 分步执行
 
 ### 0. 建目录 / 下载素材

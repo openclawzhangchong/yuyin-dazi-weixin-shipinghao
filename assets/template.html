@@ -415,7 +415,7 @@ function renderAt(t){
   elBar.style.width = (t / DURATION * 100).toFixed(2) + '%';
   // 品牌字仅在封面出现；片尾角标仅在最后 4.5 秒出现；模拟演示水印全程可见
   elBrand.style.opacity = coverOp.toFixed(3);
-  const tailOp = t > DURATION - 4.5 ? clamp((t - (DURATION - 4.5)) / 0.4, 0, 1) : 0;
+  const tailOp = CFG.seriesBadge && t > DURATION - 4.5 ? clamp((t - (DURATION - 4.5)) / 0.4, 0, 1) : 0;
   elSeries.style.opacity = tailOp.toFixed(3);
   elSim.style.opacity = CFG.simulationNote ? '0.88' : '0';
 

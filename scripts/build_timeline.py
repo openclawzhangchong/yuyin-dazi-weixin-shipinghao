@@ -21,6 +21,16 @@ import re
 
 PUNCT = set("，。？！：；、,.!?:;\"'“”‘’（）()【】[]·—- \t")
 EFFECTS = ["flyLeft", "typewriter", "wipe", "pop", "flyRight", "splitReveal"]
+BIGRAMS = set((
+    "部门 单位 机关 案件 线索 问题 材料 审理 调查 监督 管理 工作 人员 同志 领导 干部 "
+    "纪律 检查 知道 觉得 应该 可以 到底 什么 怎么 这个 那个 我们 他们 自己 今天 时候 地方 事情 "
+    "数据 分析 汇总 报告 制度 规定 程序 质量 台账 报表 专项 整治 情况 原因 压力 强度 核心 主力 "
+    "证据 定性 处理 手续 办理 留置 谈话 外围 熬夜 清单 退回 补正 资金 走向 专业 依据 "
+    "中枢 神经 安全 红线 文书 编号 日常 运转 交叉 比对 准确 喝水 真正 适合 扛住 反对 催报 "
+    "某个 每个 各个 一个 三个 几个 三五 这种 那种 这些 那些 有的 没有 不是 就是 反映 举报 "
+    "事实 传言 猜测 情绪 印象 诉求 明确 合理 保密 隐私 核实 管辖 范围 时间 地点 经过 具体 "
+    "签字 转账 凭证 聊天 记录 合同 票据 照片 视频 会议 采购 补贴 人事 安排 收礼 吃喝 行为"
+).split())
 CHAPTER_RE = re.compile(r"^\s*(?:[一二三四五六七八九十]+、|第[一二三四五六七八九十]+[部分章节]\s*[：:、]?|#\s*)")
 
 
@@ -111,8 +121,18 @@ def chunk_paragraph(paragraph, min_len=7, max_len=16):
                 if cur:
                     chunks.append(cur)
                     cur = ""
-                for i in range(0, len(p), max_len):
-                    chunks.append(p[i:i + max_len])
+                remain = p
+                while len(remain) > max_len:
+                    cut = max_len
+                    # Avoid splitting a common 2-char word across chunks
+                    if cut < len(remain) and remain[cut - 1:cut + 1] in BIGRAMS:
+                        cut -= 1
+                    elif cut < len(remain) and remain[cut:cut + 2] in BIGRAMS:
+                        cut += 1
+                    chunks.append(remain[:cut])
+                    remain = remain[cut:]
+                if remain:
+                    chunks.append(remain)
                 continue
             if cur and len(cur) + len(p) > max_len:
                 chunks.append(cur)
@@ -140,10 +160,12 @@ def parse_script(path, min_len=8, max_len=22):
             continue
         if CHAPTER_RE.match(line):
             clean = re.sub(r"^#\s*", "", line).strip()
-            items.append({"text": clean, "kind": "chapter"})
+            items.append({"text": clean, "kind": "chapter", "_para_end": True})
         else:
-            for c in chunk_paragraph(line, min_len, max_len):
-                items.append({"text": c, "kind": "sub"})
+            chunks = chunk_paragraph(line, min_len, max_len)
+            for j, c in enumerate(chunks):
+                items.append({"text": c, "kind": "sub",
+                              "_para_end": (j == len(chunks) - 1)})
     return items
 
 
@@ -197,6 +219,8 @@ def main():
     ap.add_argument("--speech-starts", default=None)
     ap.add_argument("--duration", type=float, default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--paragraph-breaks-out", default=None,
+                    help="Write comma-separated paragraph break timestamps (one per input line)")
     ap.add_argument("--min-chunk", type=int, default=7,
                     help="Shortest subtitle chunk (default 7 for 40-60yo viewers)")
     ap.add_argument("--max-chunk", type=int, default=16,
@@ -258,6 +282,7 @@ def main():
     for it in items:
         if (it["kind"] == "sub" and it["dur"] < 1.05 and merged
                 and merged[-1]["kind"] == "sub"
+                and not merged[-1].get("_para_end")
                 and len(merged[-1]["text"]) + len(it["text"]) <= 20):
             prev = merged[-1]
             prev["text"] += it["text"]
@@ -268,6 +293,7 @@ def main():
     while i < len(merged) - 1:
         if (merged[i]["kind"] == "sub" and merged[i]["dur"] < 1.05
                 and merged[i + 1]["kind"] == "sub"
+                and not merged[i].get("_para_end")
                 and len(merged[i]["text"]) + len(merged[i + 1]["text"]) <= 20):
             merged[i]["text"] += merged[i + 1]["text"]
             merged[i]["dur"] = round(merged[i + 1]["t"] + merged[i + 1]["dur"] - merged[i]["t"], 3)
@@ -289,9 +315,17 @@ def main():
         it["effect"] = eff
         last = eff
 
+    if args.paragraph_breaks_out:
+        # Paragraph break sits in the silence after the last char of each line
+        bps = [round(min(duration, ts(it["_c1"]) + 0.08), 3)
+               for it in items if it.get("_para_end")][:-1]
+        pathlib.Path(args.paragraph_breaks_out).write_text(
+            ",".join("%.3f" % b for b in bps), encoding="utf-8")
+
     for it in items:
         it.pop("_c0", None)
         it.pop("_c1", None)
+        it.pop("_para_end", None)
     items[-1]["dur"] = round(max(0.5, duration - items[-1]["t"]), 3)
 
     out = pathlib.Path(args.out)

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>__PAGE_TITLE__</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #5c0a0a; }
+  body {
+    font-family: "Microsoft YaHei", "SimHei", "PingFang SC", "Noto Sans CJK SC",
+                 "Source Han Sans SC", "WenQuanYi Micro Hei", "Arial Unicode MS", sans-serif;
+    color: #fff;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+  #bg {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    background: url("data:image/jpeg;base64,__BG_B64__") center/cover no-repeat;
+  }
+  #veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(48,3,3,.30) 0%, rgba(48,3,3,.08) 24%,
+                rgba(48,3,3,.16) 44%, rgba(30,1,1,.78) 66%, rgba(18,0,0,.90) 100%);
+  }
+  /* ---------- Fixed top title ---------- */
+  #header {
+    position: absolute; top: 0; left: 0; width: 1080px; height: 450px;
+    padding: 138px 76px 0;
+    display: flex; flex-direction: column; align-items: center;
+    opacity: 0;
+  }
+  #header .rule-top {
+    width: 260px; height: 3px;
+    background: linear-gradient(90deg, transparent, #ffd98a, transparent);
+    margin-bottom: 26px;
+  }
+  #header .eyebrow {
+    font-size: 30px; letter-spacing: 10px; color: #ffd98a; font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+  }
+  #header .title {
+    margin-top: 18px; font-size: 62px; font-weight: 900; color: #fff9ec;
+    letter-spacing: 2px; text-shadow: 0 4px 14px rgba(45,0,0,.9), 0 0 2px #6d0d0d;
+    white-space: nowrap;
+  }
+  #header .title em { color: #ffd86b; font-style: normal; }
+  #header .underline {
+    margin-top: 20px; width: 620px; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,216,107,.9), transparent);
+  }
+  #sectionPill {
+    margin-top: 24px; display: inline-flex; align-items: center; gap: 14px;
+    padding: 12px 34px; border-radius: 999px;
+    background: rgba(72, 4, 4, .72); border: 2px solid rgba(255,214,122,.72);
+    font-size: 34px; font-weight: 700; color: #ffe29a; letter-spacing: 2px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  }
+  #sectionPill .dot {
+    width: 12px; height: 12px; border-radius: 50%; background: #ffd86b;
+    box-shadow: 0 0 12px #ffd86b;
+  }
+  /* ---------- Cover ---------- */
+  #cover {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 70px; text-align: center;
+    background: radial-gradient(ellipse at 50% 44%, rgba(120,10,10,.30), rgba(42,2,2,.62) 78%);
+    opacity: 0;
+  }
+  #cover .c-eyebrow {
+    font-size: 36px; letter-spacing: 12px; color: #ffd98a; font-weight: 700;
+    padding: 14px 40px; border-top: 2px solid rgba(255,217,138,.7);
+    border-bottom: 2px solid rgba(255,217,138,.7);
+    margin-bottom: 64px;
+  }
+  #cover .c-line1 { font-size: 112px; font-weight: 900; letter-spacing: 8px; color: #fffaf0;
+    text-shadow: 0 6px 22px rgba(40,0,0,.95), 0 0 3px #5a0707; line-height: 1.25; }
+  #cover .c-line2 { font-size: 126px; font-weight: 900; letter-spacing: 4px; color: #ffdb72;
+    text-shadow: 0 6px 24px rgba(40,0,0,.95), 0 2px 0 #8a4b08; line-height: 1.25; margin-top: 6px; }
+  #cover .c-bar { width: 480px; height: 4px; margin: 48px 0 42px;
+    background: linear-gradient(90deg, transparent, #ffd98a, transparent); }
+  #cover .c-line3 { font-size: 64px; font-weight: 800; letter-spacing: 3px; color: #fff7e8;
+    text-shadow: 0 4px 16px rgba(40,0,0,.9); }
+  #cover .c-sub { margin-top: 54px; font-size: 40px; font-weight: 600; color: #ffe6b8;
+    line-height: 1.55; letter-spacing: 1px; text-shadow: 0 3px 12px rgba(40,0,0,.9); }
+  #cover .c-foot { position: absolute; bottom: 190px; font-size: 30px;
+    letter-spacing: 6px; color: rgba(255,226,168,.86); }
+  /* ---------- Subtitle stage ---------- */
+  #stage {
+    position: absolute; left: 0; top: 700px; width: 1080px; height: 1000px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 60px;
+  }
+  #flowTag {
+    font-size: 28px; letter-spacing: 6px; color: rgba(255,222,158,.78);
+    margin-bottom: 28px; font-weight: 600;
+  }
+  #subCard {
+    width: 960px; min-height: 360px; padding: 48px 38px 52px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(42,2,2,.92), rgba(22,1,1,.96));
+    border: 3px solid rgba(255,214,122,.72);
+    box-shadow: 0 18px 48px rgba(15,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.05);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; overflow: hidden;
+    will-change: transform, opacity, clip-path;
+  }
+  #subCard::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd87a, transparent);
+  }
+  #subText {
+    font-weight: 900; color: #ffffff; line-height: 1.48; letter-spacing: 1.5px;
+    text-shadow: 0 4px 12px rgba(20,0,0,.98), 0 1px 0 #3a0404, 0 0 2px #2a0202;
+    -webkit-text-stroke: 1px rgba(48,2,2,.45);
+    word-break: normal;
+  }
+  .kw { color: #ffd166; text-shadow: 0 3px 12px rgba(20,0,0,.98), 0 1px 0 #6e3204; }
+  #cursor {
+    display: inline-block; width: 4px; height: .92em; background: #ffda70;
+    margin-left: 4px; vertical-align: -.08em;
+  }
+  #sweep {
+    position: absolute; top: 0; bottom: 0; width: 90px; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,225,145,.55), transparent);
+    pointer-events: none;
+  }
+  #chapterCard {
+    position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(60,3,3,.60), rgba(30,1,1,.86) 75%);
+    opacity: 0; pointer-events: none;
+  }
+  #chapterCard .ch-badge {
+    font-size: 34px; letter-spacing: 10px; color: #ffd98a; font-weight: 700;
+    padding: 14px 38px; border: 2px solid rgba(255,217,138,.7); border-radius: 8px;
+    margin-bottom: 44px;
+  }
+  #chapterCard .ch-title {
+    font-size: 92px; font-weight: 900; color: #ffdb72; letter-spacing: 4px;
+    text-shadow: 0 8px 26px rgba(30,0,0,.95), 0 2px 0 #8a4b08;
+    padding: 0 40px; text-align: center; white-space: nowrap;
+  }
+  #chapterCard .ch-rule {
+    width: 520px; height: 4px; margin-top: 48px;
+    background: linear-gradient(90deg, transparent, #ffd98a, transparent);
+  }
+  /* ---------- Footer ---------- */
+  #progressWrap {
+    position: absolute; left: 76px; bottom: 152px; width: 928px; height: 6px;
+    border-radius: 6px; background: rgba(255,220,160,.20); overflow: hidden; opacity: 0;
+  }
+  #progressBar { height: 100%; width: 0%; background: linear-gradient(90deg, #f0b849, #ffe6a3); }
+  #footer {
+    position: absolute; left: 0; right: 0; bottom: 86px; text-align: center;
+    font-size: 26px; letter-spacing: 3px; color: rgba(255,230,190,.72); opacity: 0;
+  }
+  #brandCover {
+    position: absolute; left: 0; right: 0; bottom: 112px; text-align: center;
+    font-size: 44px; font-weight: 900; letter-spacing: 6px; color: #ffd166;
+    text-shadow: 0 4px 16px rgba(30,0,0,.95); opacity: 0;
+  }
+  #seriesBadge {
+    position: absolute; right: 66px; bottom: 230px;
+    padding: 16px 30px; border-radius: 6px;
+    background: rgba(52,2,2,.92); border: 2px solid #ffd166;
+    font-size: 40px; font-weight: 900; letter-spacing: 2px; color: #ffd166;
+    text-shadow: 0 3px 10px rgba(20,0,0,.9); opacity: 0;
+  }
+  #simNote {
+    position: absolute; right: 66px; top: 62px;
+    font-size: 24px; letter-spacing: 2px; color: rgba(255,230,190,.78);
+    text-shadow: 0 2px 8px rgba(20,0,0,.9); opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="veil"></div>
+
+<div id="header">
+  <div class="rule-top"></div>
+  <div class="eyebrow" id="eyebrow"></div>
+  <div class="title"><span id="titleMain"></span><em id="titleAccent"></em></div>
+  <div class="underline"></div>
+  <div id="sectionPill"><span class="dot"></span><span id="sectionText"></span></div>
+</div>
+
+<div id="cover">
+  <div class="c-eyebrow" id="cEyebrow"></div>
+  <div class="c-line1" id="cLine1"></div>
+  <div class="c-line2" id="cLine2"></div>
+  <div class="c-bar"></div>
+  <div class="c-line3" id="cLine3"></div>
+  <div class="c-sub" id="cSub"></div>
+  <div class="c-foot" id="cFoot"></div>
+</div>
+
+<div id="stage">
+  <div id="flowTag"></div>
+  <div id="subCard"><div id="subText"></div><div id="sweep"></div></div>
+</div>
+
+<div id="chapterCard">
+  <div class="ch-badge" id="chBadge"></div>
+  <div class="ch-title" id="chTitle"></div>
+  <div class="ch-rule"></div>
+</div>
+
+<div id="progressWrap"><div id="progressBar"></div></div>
+<div id="footer"></div>
+<div id="brandCover"></div>
+<div id="seriesBadge"></div>
+<div id="simNote"></div>
+
+<script type="application/json" id="videoConfig">__CONFIG__</script>
+<script type="application/json" id="subtitleData">__TIMELINE__</script>
+<script>
+const CFG = JSON.parse(document.getElementById('videoConfig').textContent);
+const DURATION = CFG.duration;
+const COVER_END = CFG.coverEnd || 1.95;
+const ITEMS = JSON.parse(document.getElementById('subtitleData').textContent);
+const STARTS = ITEMS.map(x => x.t);
+const $ = id => document.getElementById(id);
+const elHeader = $('header'), elCover = $('cover'), elStage = $('stage'),
+      elCard = $('subCard'), elText = $('subText'), elSweep = $('sweep'),
+      elChapter = $('chapterCard'), elChTitle = $('chTitle'), elChBadge = $('chBadge'),
+      elSection = $('sectionText'), elProgress = $('progressWrap'),
+      elBar = $('progressBar'), elFooter = $('footer'), elFlowTag = $('flowTag'),
+      elBrand = $('brandCover'), elSeries = $('seriesBadge'), elSim = $('simNote');
+
+$('eyebrow').textContent = CFG.eyebrow || '';
+$('titleMain').textContent = CFG.titleMain || '';
+$('titleAccent').textContent = CFG.titleAccent || '';
+$('cEyebrow').textContent = CFG.coverEyebrow || '';
+$('cLine1').textContent = CFG.coverLine1 || '';
+$('cLine2').textContent = CFG.coverLine2 || '';
+$('cLine3').textContent = CFG.coverLine3 || '';
+$('cSub').innerHTML = CFG.coverSub || '';
+$('cFoot').textContent = CFG.coverFoot || '';
+$('flowTag').textContent = CFG.flowTag || '';
+elFooter.textContent = CFG.footer || '';
+elBrand.textContent = CFG.brandCover || '';
+elSeries.textContent = CFG.seriesBadge || '';
+elSim.textContent = CFG.simulationNote || '';
+
+const KEYS = CFG.keywords || [];
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function highlight(s){
+  if (!KEYS.length) return esc(s);
+  let out = esc(s), slots = [];
+  for (const k of [...KEYS].sort((a,b)=>b.length-a.length)) {
+    const ek = esc(k), tok = '\x00' + slots.length + '\x00';
+    out = out.split(ek).join(tok);
+    slots.push('<span class="kw">' + ek + '</span>');
+  }
+  for (let i=0;i<slots.length;i++) out = out.split('\x00'+i+'\x00').join(slots[i]);
+  return out;
+}
+function fontSize(len){
+  if (len <= 8) return 98;
+  if (len <= 12) return 88;
+  if (len <= 16) return 78;
+  if (len <= 20) return 68;
+  return 60;
+}
+function textW(s, fs){
+  let w = 0;
+  for (const ch of s) w += "，、；：？！。· ".includes(ch) ? fs * 0.55 : fs;
+  return w;
+}
+function richText(s, fs){
+  const MAXW = 820;
+  while (textW(s, fs) > MAXW * 2 && fs > 52) fs -= 4;
+  if (textW(s, fs) <= MAXW) {
+    elText.style.fontSize = fs + 'px';
+    return highlight(s);
+  }
+  const punct = "，、；：？！。";
+  let cuts = [];
+  for (let i = 1; i < s.length; i++) if (punct.includes(s[i - 1])) cuts.push(i);
+  const valid = cuts.filter(c => textW(s.slice(0, c), fs) <= MAXW && textW(s.slice(c), fs) <= MAXW);
+  let cut = null;
+  if (valid.length) {
+    valid.sort((a, b) => Math.abs(textW(s.slice(0, a), fs) - textW(s.slice(b), fs))
+                       - Math.abs(textW(s.slice(0, b), fs) - textW(s.slice(b), fs)));
+    cut = valid[0];
+  } else {
+    // No punctuation fits: pick a word-boundary-friendly cut within the width limit
+    const BIGRAMS = ("部门 单位 机关 案件 线索 问题 材料 审理 调查 监督 管理 工作 人员 同志 领导 干部 " +
+      "纪律 检查 知道 觉得 应该 可以 到底 什么 怎么 这个 那个 我们 他们 自己 今天 时候 地方 事情 " +
+      "数据 分析 汇总 报告 制度 规定 程序 质量 台账 报表 专项 整治 情况 原因 压力 强度 核心 主力 " +
+      "证据 定性 处理 手续 办理 留置 谈话 外围 熬夜 汇总 清单 退回 补正 资金 走向 专业 依据 " +
+      "中枢 神经 安全 红线 文书 编号 日常 运转 交叉 比对 准确 喝水 真正 适合 扛住 反对 催报 " +
+      "某个 每个 各个 一个 三个 几个 三五 这种 那种 这些 那些 什么 怎么 有的 没有 不是 就是");
+    const bg = new Set(BIGRAMS.split(" "));
+    const STARTERS = "的了是在有和与或把被让对从向到以为而但并且则也都就又很最不没要会能可这那什怎";
+    const cands = [];
+    for (let c = 1; c < s.length; c++) {
+      if (textW(s.slice(0, c), fs) > MAXW || textW(s.slice(c), fs) > MAXW) continue;
+      let score = Math.abs(textW(s.slice(0, c), fs) - textW(s.slice(c), fs)) / 90;
+      if (bg.has(s.slice(c - 1, c + 1))) score += 12;
+      if (STARTERS.includes(s[c])) score -= 3;
+      if (s[c - 1] === "的" || s[c - 1] === "了" || s[c - 1] === "是") score -= 3;
+      cands.push([score, c]);
+    }
+    if (cands.length) {
+      cands.sort((a, b) => a[0] - b[0]);
+      cut = cands[0][1];
+    }
+  }
+  if (cut === null) cut = Math.ceil(s.length / 2);
+  elText.style.fontSize = fs + 'px';
+  return highlight(s.slice(0, cut)) + '<br>' + highlight(s.slice(cut));
+}
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function easeOut(p){ return 1 - Math.pow(1 - clamp(p,0,1), 3); }
+function easeInOut(p){ p = clamp(p,0,1); return p < .5 ? 2*p*p : 1 - Math.pow(-2*p+2,2)/2; }
+
+const CHAPTERS = ITEMS.filter(x => x.kind === 'chapter');
+const CN_NUM = "一二三四五六七八九十";
+function sectionFor(t){
+  let cur = null;
+  for (const c of CHAPTERS) if (c.t <= t) cur = c;
+  if (!cur) return CFG.introLabel || '开篇';
+  const ch = cur.text.replace(/^[一二三四五六七八九十]+、\s*/, '').replace(/^第[一二三四五六七八九十]+部分[：: ]*/, '');
+  const num = (cur.text.match(/^([一二三四五六七八九十]+)、/) || [])[1] || '';
+  return (num ? num + ' · ' : '') + ch;
+}
+function chapterState(t, item){
+  const lt = t - item.t, dur = item.dur;
+  const pe = easeOut(lt / 0.45);
+  const px = easeInOut((lt - (dur - 0.38)) / 0.38);
+  const op = Math.min(pe, 1 - px);
+  const scale = 0.78 + 0.22 * pe - 0.08 * px;
+  elChapter.style.opacity = op.toFixed(3);
+  elChapter.style.transform = 'scale(' + scale.toFixed(3) + ')';
+  elChTitle.textContent = item.text;
+  const idx = CHAPTERS.indexOf(item);
+  elChBadge.textContent = '第 ' + (CN_NUM[idx] || (idx + 1)) + ' 部 分';
+}
+
+function subState(t, item){
+  const lt = t - item.t, dur = item.dur;
+  const eff = item.effect || 'flyLeft';
+  const enter = eff === 'typewriter' ? Math.min(0.34, dur * 0.25) : 0.36;
+  const exit = 0.28;
+  const pe = clamp(lt / enter, 0, 1);
+  const px = clamp((lt - (dur - exit)) / exit, 0, 1);
+  const drift = -10 + 20 * clamp(lt / Math.max(0.1, dur), 0, 1);
+  const fs = fontSize(item.text.length);
+  elText.style.fontSize = fs + 'px';
+  elCard.style.opacity = '1';
+  elCard.style.transform = '';
+  elCard.style.clipPath = '';
+  elCard.style.filter = '';
+  elSweep.style.opacity = '0';
+
+  if (eff === 'typewriter') {
+    const n = Math.max(1, Math.ceil(item.text.length * easeOut(pe)));
+    elText.innerHTML = richText(item.text.slice(0, n), fs) + (pe < 1 ? '<span id="cursor"></span>' : '');
+    elCard.style.opacity = (pe > 0 ? 1 : 0) * (1 - px);
+    elCard.style.transform = 'translateY(' + drift.toFixed(1) + 'px)';
+    if (px > 0) elCard.style.clipPath = 'inset(0 0 0 ' + (px * 100).toFixed(1) + '%)';
+    if (px > 0) elSweep.style.opacity = (1 - px * 0.4).toFixed(2),
+               elSweep.style.left = ((1 - px) * 100).toFixed(1) + '%';
+  } else if (eff === 'flyLeft' || eff === 'flyRight') {
+    elText.innerHTML = richText(item.text, fs);
+    const sign = eff === 'flyLeft' ? -1 : 1;
+    const dx = sign * (1 - easeOut(pe)) * 480 - sign * easeInOut(px) * 480;
+    const rot = sign * (1 - easeOut(pe)) * 1.8 - sign * easeInOut(px) * 1.2;
+    elCard.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + drift.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    elCard.style.opacity = (Math.min(1, pe * 2.2) * (1 - px)).toFixed(3);
+  } else if (eff === 'wipe') {
+    elText.innerHTML = richText(item.text, fs);
+    const insetIn = (1 - easeInOut(pe)) * 100;
+    const insetOut = easeInOut(px) * 100;
+    elCard.style.clipPath = 'inset(0 ' + insetIn.toFixed(1) + '% 0 ' + insetOut.toFixed(1) + '%)';
+    elCard.style.transform = 'translateY(' + drift.toFixed(1) + 'px)';
+    if (pe < 1) { elSweep.style.opacity = (1 - pe * 0.35).toFixed(2); elSweep.style.left = (100 - insetIn - 8).toFixed(1) + '%'; }
+    else if (px > 0) { elSweep.style.opacity = (1 - px * 0.3).toFixed(2); elSweep.style.left = (insetOut - 4).toFixed(1) + '%'; }
+  } else if (eff === 'pop') {
+    elText.innerHTML = richText(item.text, fs);
+    const overshoot = 1 + 0.025 * Math.sin(Math.PI * pe);
+    const sc = (0.86 + 0.14 * easeOut(pe)) * overshoot * (1 - 0.08 * easeInOut(px));
+    elCard.style.transform = 'translateY(' + drift.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+    elCard.style.opacity = (Math.min(1, pe * 2.6) * (1 - px)).toFixed(3);
+  } else if (eff === 'splitReveal') {
+    elText.innerHTML = richText(item.text, fs);
+    const hIn = (1 - easeInOut(pe)) * 50;
+    const vOut = easeInOut(px) * 50;
+    elCard.style.clipPath = 'inset(' + vOut.toFixed(1) + '% ' + hIn.toFixed(1) + '% ' + vOut.toFixed(1) + '% ' + hIn.toFixed(1) + '%)';
+    elCard.style.transform = 'translateY(' + drift.toFixed(1) + 'px)';
+    if (pe < 1) { elSweep.style.opacity = '.7'; elSweep.style.left = (50 - hIn - 4).toFixed(1) + '%'; }
+  }
+}
+
+function bisectRight(arr, x){
+  let lo = 0, hi = arr.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] <= x) lo = m + 1; else hi = m; }
+  return lo;
+}
+function renderAt(t){
+  t = clamp(t, 0, DURATION);
+  const fade = 0.40;
+  const coverOp = t < COVER_END - fade ? 1 : (t < COVER_END ? 1 - (t - (COVER_END - fade)) / fade : 0);
+  elCover.style.opacity = coverOp.toFixed(3);
+  elCover.style.transform = coverOp < 1 ? 'scale(' + (1 + (1 - coverOp) * 0.035).toFixed(3) + ')' : '';
+  const mainOp = t < COVER_END - fade ? 0 : (t < COVER_END ? (t - (COVER_END - fade)) / fade : 1);
+  elHeader.style.opacity = mainOp.toFixed(3);
+  elStage.style.opacity = mainOp.toFixed(3);
+  elProgress.style.opacity = mainOp.toFixed(3);
+  elFooter.style.opacity = (mainOp * 0.9).toFixed(3);
+  elSection.textContent = sectionFor(t);
+  elBar.style.width = (t / DURATION * 100).toFixed(2) + '%';
+  // 品牌字仅在封面出现；片尾角标仅在最后 4.5 秒出现；模拟演示水印全程可见
+  elBrand.style.opacity = coverOp.toFixed(3);
+  const tailOp = t > DURATION - 4.5 ? clamp((t - (DURATION - 4.5)) / 0.4, 0, 1) : 0;
+  elSeries.style.opacity = tailOp.toFixed(3);
+  elSim.style.opacity = CFG.simulationNote ? '0.88' : '0';
+
+  let idx = bisectRight(STARTS, t) - 1;
+  if (idx < 0) idx = 0;
+  const item = ITEMS[idx];
+  if (item.kind === 'chapter') {
+    elCard.style.opacity = '0'; elFlowTag.style.opacity = '0';
+    chapterState(t, item);
+  } else if (item.kind === 'cover') {
+    elChapter.style.opacity = '0'; elCard.style.opacity = '0'; elFlowTag.style.opacity = '1';
+  } else {
+    elChapter.style.opacity = '0'; elFlowTag.style.opacity = '1';
+    subState(t, item);
+  }
+}
+window.__wbSeek = renderAt;
+renderAt(0);
+</script>
+</body>
+</html>

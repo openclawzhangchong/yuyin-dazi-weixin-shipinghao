@@ -19,6 +19,15 @@ agent_created: true
 - 6 种特效全保留但收敛幅度：飞入 ±480px/±1.8°、打字机 0.34s 内出完、弹入去模糊、擦除与中间展开保持利落，避免晃动和等待感。
 - 账号规范可开关：`--brand-cover "智策Ai纪检利器"`（品牌字**仅封面**）、`--series-episode N`（片尾 4.5s「AI监督系列 第 N 期」角标）、`--simulation-note "模拟演示·非真实案例"`（模拟后台/数字时的水印）。非该系列视频不加这三个参数。
 
+## Optional: 无录屏 / 无原声时做 TTS 配音
+用户只给文字（无录屏原声）且要求配音时，用免费的 Edge-TTS（微软神经语音，**不消耗积分**）：
+```bash
+python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunyangNeural \
+  --rate +5% --gap 0.22 --cover-lead 0.45 \
+  --out narration.mp3 --timeline-out timeline.json
+```
+`tts_build.py` 按句合成、去句首静音、无损 PCM 拼接，并同步输出与每句真实时长严格对齐的 `timeline.json`。推荐音色（受众 40–60 岁男性体制内）：`zh-CN-YunyangNeural` 沉稳男声/新闻（默认）、`zh-CN-YunjianNeural` 激昂男声、`zh-CN-YunxiNeural` 阳光男声；女声 `zh-CN-XiaoxiaoNeural`。若纯静音无配音，用 `fast_render.py --no-audio`。
+
 ## Workflow
 
 按下列顺序执行；详细参数、排错与合规要点见 `references/workflow.md`。
@@ -77,6 +86,7 @@ python "$SK/scripts/make_cover.py" --video "output/<标题>-成片.mp4" --out "o
 - `scripts/audio_tools.py` — extract / inspect / trim，静音与首尾候选段探测
 - `scripts/build_timeline.py` — 修正文案与 ASR 对齐、7–16 字短句分句、特效分配
 - `scripts/build_html.py` — 由时间轴与配置生成独立离线 HTML（含受众与账号规范开关）
+- `scripts/tts_build.py` — Edge-TTS 免费神经语音合成 + 逐句对齐时间轴
 - `scripts/fast_render.py` — CDP JPEG 管道直推 ffmpeg，约 0.16s/帧
 - `scripts/make_cover.py` — 从成片提取封面 PNG
 - `assets/template.html`、`assets/red-bg.png`、`assets/red-bg-1080.jpg` — 固定模板与初代背景

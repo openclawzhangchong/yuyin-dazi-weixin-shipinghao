@@ -64,6 +64,13 @@ python "$SK/scripts/build_timeline.py" --asr input/asr.txt --script input/script
 脚本用 `difflib.SequenceMatcher` 在「修正后文案」和「ASR 文本」之间做字符级锚点对齐，能容忍同音错字与数字写法差异（如「三五个人」vs「35个人」），再按标点分句并把切点吸附到真实语音起音，最后均匀分配 6 种进出特效（飞入 / 打字机 / 擦除 / 弹入 / 中间展开 / 反向飞入），并合并过短字幕。
 检查输出：`chapters` 时间是否与原声章节起音吻合，`maxlen` ≤ 20（默认分句上限 16 字），`min dur` ≥ 1.0。
 
+### 5b. 段落间自然停顿（按需）
+用户要求把内容分成至少 10 段、段间停 1–1.5 秒时：
+- `script.txt` 按语义一行一段（20 行即 20 段），`build_timeline.py` 加 `--paragraph-breaks-out input/breaks.txt` 自动输出段落断点；
+- 用 `silencedetect` 校验每个断点是否落在静音里，不在则吸附到最近静音中点；
+- 运行 `add_pauses.py --pause 1.2`，在 PCM 层无损插停顿、整体后移字幕，并让每段最后一条字幕停留贯穿停顿（不黑屏）；
+- 用输出的 `timeline_paused.json` 与 `配音-分段停顿.mp3` 进入第 6、7 步。
+
 ### 6. 组装 HTML（封面 + 标题 + 配色 + 关键词）
 ```bash
 python "$SK/scripts/build_html.py" --timeline assets/timeline.json \

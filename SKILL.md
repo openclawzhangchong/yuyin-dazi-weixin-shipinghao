@@ -22,11 +22,11 @@ agent_created: true
 ## Optional: 无录屏 / 无原声时做 TTS 配音
 用户只给文字（无录屏原声）且要求配音时，用免费的 Edge-TTS（微软神经语音，**不消耗积分**）：
 ```bash
-python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunyangNeural \
-  --rate +5% --gap 0.22 --cover-lead 0.45 \
+python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunjianNeural \
+  --rate +20% --gap 0.15 --cover-lead 0.35 \
   --out narration.mp3 --timeline-out timeline.json
 ```
-`tts_build.py` 按句合成、去句首静音、无损 PCM 拼接，并同步输出与每句真实时长严格对齐的 `timeline.json`。推荐音色（受众 40–60 岁男性体制内）：`zh-CN-YunyangNeural` 沉稳男声/新闻（默认）、`zh-CN-YunjianNeural` 激昂男声、`zh-CN-YunxiNeural` 阳光男声；女声 `zh-CN-XiaoxiaoNeural`。若纯静音无配音，用 `fast_render.py --no-audio`。
+`tts_build.py` 按句合成、去句首静音、无损 PCM 拼接，并同步输出与每句真实时长严格对齐的 `timeline.json`。**账号已选定默认音色 `zh-CN-YunjianNeural`（云健·激昂男声）**，最贴合纪律警示震慑定位与 40–60 岁男性受众；备选 `zh-CN-YunyangNeural` 沉稳男声/新闻、`zh-CN-YunxiNeural` 阳光男声、`zh-CN-XiaoxiaoNeural` 温暖女声。若纯静音无配音，用 `fast_render.py --no-audio`。
 
 ## Workflow
 

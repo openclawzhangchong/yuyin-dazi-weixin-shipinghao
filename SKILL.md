@@ -28,6 +28,17 @@ python "$SK/scripts/tts_build.py" --lines lines.txt --voice zh-CN-YunjianNeural 
 ```
 `tts_build.py` 按句合成、去句首静音、无损 PCM 拼接，并同步输出与每句真实时长严格对齐的 `timeline.json`。**账号已选定默认音色 `zh-CN-YunjianNeural`（云健·激昂男声）**，最贴合纪律警示震慑定位与 40–60 岁男性受众；备选 `zh-CN-YunyangNeural` 沉稳男声/新闻、`zh-CN-YunxiNeural` 阳光男声、`zh-CN-XiaoxiaoNeural` 温暖女声。若纯静音无配音，用 `fast_render.py --no-audio`。
 
+## Optional: 段落间自然停顿（≥10 段、每段停 1–1.5 秒）
+用户要求「分成多段、段间停 1–1.5 秒更自然」时，在生成基础时间轴后加一步：
+```bash
+python "$SK/scripts/build_timeline.py" ... --paragraph-breaks-out input/breaks.txt
+# 脚本按输入文案的每一行自动输出段落断点；如断点不在静音中，吸附到最近静音中点
+python "$SK/scripts/add_pauses.py" --audio "output/<标题>-配音.mp3" \
+  --timeline assets/timeline_base.json --breaks "$(cat input/breaks.txt)" --pause 1.2 \
+  --out-audio "output/<标题>-配音-分段停顿.mp3" --out-timeline assets/timeline_paused.json
+```
+`add_pauses.py` 在 PCM 层无损插入停顿，同时把字幕时间整体后移，并让每段最后一条字幕**停留贯穿停顿**（不黑屏）；`build_timeline.py` 已禁止跨段落合并短句，避免提前露出下一段文字。
+
 ## Workflow
 
 按下列顺序执行；详细参数、排错与合规要点见 `references/workflow.md`。
@@ -84,6 +95,7 @@ python "$SK/scripts/make_cover.py" --video "output/<标题>-成片.mp4" --out "o
 
 ## Resources
 - `scripts/audio_tools.py` — extract / inspect / trim，静音与首尾候选段探测
+- `scripts/add_pauses.py` — 段落间插入 1–1.5 秒自然停顿并同步后移字幕
 - `scripts/build_timeline.py` — 修正文案与 ASR 对齐、7–16 字短句分句、特效分配
 - `scripts/build_html.py` — 由时间轴与配置生成独立离线 HTML（含受众与账号规范开关）
 - `scripts/tts_build.py` — Edge-TTS 免费神经语音合成 + 逐句对齐时间轴
